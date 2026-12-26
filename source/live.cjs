@@ -1,0 +1,14 @@
+// checks the page as a visitor gets it: loader, opening, the walk button, reduced motion; also takes the share picture
+const { chromium } = require('/opt/node-tools/node_modules/playwright');
+(async () => { const b = await chromium.launch({ channel: 'chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const watch = (p, n) => { p.on('pageerror', e => console.log(n, 'ERR', e.message)); p.on('response', r => r.status() > 399 && console.log(n, r.status(), r.url())); p.on('console', m => m.type() === 'error' && console.log(n, m.text())); };
+  const live = async () => { const p = await b.newPage({ viewport: { width: 640, height: 400 } }); watch(p, 'live');
+    await p.route('**/street-0.bin', async r => { await new Promise(f => setTimeout(f, 2500)); r.continue(); });
+    await p.goto('http://localhost:8140/', { waitUntil: 'commit' }); await p.waitForTimeout(1700); await p.screenshot({ path: 'l-1.jpg', type: 'jpeg' });
+    await p.waitForTimeout(3500); for (let i = 2; i < 5; i++) { await p.screenshot({ path: `l-${i}.jpg`, type: 'jpeg', timeout: 60000 }); await p.waitForTimeout(1500); }
+    await p.waitForFunction(() => document.documentElement.dataset.ready, null, { timeout: 90000 }); const y = () => p.evaluate(() => scrollY); const a = await y(); await p.evaluate(() => document.querySelector('.go').click()); await p.waitForTimeout(6000); const c = await y(); await p.evaluate(() => dispatchEvent(new WheelEvent('wheel'))); await p.waitForTimeout(800); const d = await y(); await p.waitForTimeout(1500); console.log('walk button', a, c, 'stopped', d, await y()); };
+  const calm = async () => { const x = await b.newContext({ reducedMotion: 'reduce', viewport: { width: 640, height: 400 } }), p = await x.newPage(); watch(p, 'calm'); await p.goto('http://localhost:8140/?test=1'); await p.waitForFunction(() => document.documentElement.dataset.ready, null, { timeout: 90000 }); console.log('calm sweep', await p.evaluate(() => { lab.step(.05); lab.draw(); return [lab.S.sweep, lab.S.time]; })); };
+  const share = async () => { const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); watch(p, 'share'); await p.goto('http://localhost:8140/?test=1'); await p.waitForFunction(() => document.documentElement.dataset.ready, null, { timeout: 90000 }); await p.waitForTimeout(900);
+    await p.addStyleTag({ content: '.start,.wait{display:none!important}.big{font-size:34px!important;line-height:1.2!important}' });
+    await p.evaluate(() => { lab.S.sweep = 9; for (let i = 0; i < 40; i++) { lab.set(.35); lab.step(.05); } lab.set(.35); lab.step(.0001); lab.draw(); }); await p.waitForTimeout(800); await p.evaluate(() => lab.draw()); await p.screenshot({ path: '../site/share.jpg', type: 'jpeg', quality: 86 }); };
+  await Promise.all([live(), calm(), share()]); await b.close(); })().catch(e => { console.log(e.message); process.exit(1); });

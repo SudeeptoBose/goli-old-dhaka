@@ -1,0 +1,35 @@
+<meta charset=utf-8><style>
+@font-face{font-family:G;src:url(Galada-Regular.ttf)}@font-face{font-family:H;src:url(HindSiliguri-Bold.ttf)}@font-face{font-family:A;src:url(Atma-Bold.ttf)}
+*{margin:0;box-sizing:border-box}body{width:2048px;height:2048px;background:#888;position:relative;overflow:hidden}
+.s{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;line-height:1.15;text-align:center}
+.s small{font:22px/1.2 H;letter-spacing:.02em}
+</style><body><script>
+const S=[ // id,w,h,bg,fg,font,size,text,small,accent
+['conch1',760,170,'#a3131b','#ffe9a8','G',96,'মা শঙ্খ ভাণ্ডার','শাঁখা • সিঁদুর • পলা • বিয়ের সামগ্রী'],
+['kite',700,170,'#0c4f8f','#fff36b','A',84,'রঙিন ঘুড়ি ঘর','ঘুড়ি নাটাই সুতা মাঞ্জা'],
+['music',760,170,'#184d2b','#ffd95c','G',92,'সুরলহরী বাদ্যযন্ত্র','হারমোনিয়াম তবলা ঢোল মেরামত'],
+['sweet',700,170,'#d9480f','#fffbe6','G',92,'আদি মিষ্টান্ন ভাণ্ডার','দই • রসগোল্লা • সন্দেশ'],
+['tailor',640,170,'#f5e7c8','#8c1230','G',94,'ভাই ভাই টেইলার্স','শার্ট প্যান্ট পাঞ্জাবি'],
+['puja',700,170,'#6b1158','#ffd34d','A',92,'পূজা সামগ্রী','ধূপ প্রদীপ মালা কাঁসা পিতল'],
+['card',640,170,'#f2f0e8','#c2185b','G',92,'শুভ বিবাহ কার্ড','ছাপাখানা'],
+['sound',760,170,'#121826','#58e6ff','A',84,'ঝংকার সাউন্ড','মাইক • লাইট • ডেকোরেটর'],
+['tea',520,150,'#1d6b45','#fff7d6','A',96,'চা চা চা',''],
+['store',700,170,'#fbd000','#b3120f','G',98,'মায়ের দোয়া স্টোর','বিকাশ করা হয়'],
+['gold',700,170,'#2c0a0a','#f0c04a','G',92,'নিউ রূপা জুয়েলার্স',''],
+['phone',640,170,'#ffffff','#0a58ca','H',72,'মোবাইল সার্ভিসিং','ফ্লেক্সিলোড'],
+['cloth',700,170,'#12406b','#ffffff','G',94,'শাড়ি কুঞ্জ','জামদানি কাতান সুতি'],
+['book',640,170,'#1c5d5a','#ffe48a','A',88,'বই বিতান','খাতা কলম'],
+['tolet',240,170,'#ffffff','#c1121f','H',58,'TO-LET','ভাড়া হবে'],
+['no',420,120,'#cfc6ad','#2b2b2b','H',29,'দেয়ালে পোস্টার লাগানো নিষেধ',''],
+['v1',150,520,'#c1121f','#fff','A',84,'ঘু<br>ড়ি',''],['v2',150,520,'#0b6e4f','#ffe066','A',84,'শাঁ<br>খা',''],['v3',150,520,'#0c4f8f','#fff','H',54,'চা<br>সিঙা<br>ড়া',''],['v4',150,520,'#ffd000','#7a0c2e','A',84,'মি<br>ষ্টি',''],['v5',150,520,'#5b1a8b','#fff','A',74,'টেই<br>লা<br>র্স',''],
+];let x=0,y=0,rh=0;const R={};
+const put=(id,w,h)=>{if(x+w>2048){x=0;y+=rh+4;rh=0}const r=[x,y,w,h];x+=w+4;rh=Math.max(rh,h);R[id]=r;const e=document.createElement('div');e.className='s';e.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${w}px;height:${h}px`;document.body.append(e);return e};
+for(const [id,w,h,bg,fg,f,z,t,s] of S){const e=put(id,w,h);e.style.background=bg;e.style.color=fg;e.style.border=`${h>300?8:7}px solid ${fg}`;e.innerHTML=`<div style="font:${z}px/1.12 ${f}">${t}</div>${s?`<small>${s}</small>`:''}`}
+// posters
+const P=[['p1','#e63946','#fff','যাত্রা<br>পালা'],['p2','#2a9d8f','#fff','কোচিং'],['p3','#f4a261','#2b1a00','নাটক'],['p4','#f1faee','#1d3557','পড়াইতে<br>চাই'],['p5','#ffbe0b','#3a0ca3','ঘুড়ি<br>উৎসব']];
+for(const [id,bg,fg,t] of P){const e=put(id,200,280);e.style.background=`linear-gradient(${bg} 62%,${fg} 62%,${fg} 66%,#eee8da 66%)`;e.style.color=fg;e.style.justifyContent='flex-start';e.style.paddingTop='28px';e.innerHTML=`<div style="font:46px/1.15 A">${t}</div>`}
+// rickshaw backboard: two peacocks and a lake at sunset, flowers around
+{const e=put('rick',480,300);e.innerHTML=`<svg width=480 height=300><rect width=480 height=300 fill="#e3342f"/><rect x=14 y=14 width=452 height=272 rx=26 fill="#ffd23f"/><rect x=24 y=24 width=432 height=252 rx=20 fill="#ff8c42"/><circle cx=240 cy=130 r=52 fill="#fff3b0"/><path d="M24 160h432v96a20 20 0 0 1-20 20H44a20 20 0 0 1-20-20z" fill="#1b98e0"/><path d="M24 165l80-60 60 50 50-30 70 40z" fill="#4c956c"/><path d="M300 165l70-58 86 58z" fill="#2c6e49"/>${[1,-1].map(d=>`<g transform="translate(${240-d*110} 205) scale(${d} 1)"><path d="M-70 40q-10-90 60-95q-20 50-10 95z" fill="#06a77d"/>${[0,1,2,3].map(i=>`<circle cx=${-52+i*14} cy=${-10-i*10} r=7 fill="#ffd23f"/><circle cx=${-52+i*14} cy=${-10-i*10} r=3.5 fill="#26148a"/>`).join('')}<path d="M-20 45q0-45 25-50q10-30 18-38q12 2 6 14q-6 30-12 50q-8 22-37 24z" fill="#26148a"/></g>`).join('')}${[...Array(14)].map((_,i)=>`<g transform="translate(${30+i*32.3} 285)"><circle r=11 fill="#ff5fa2"/><circle r=5 fill="#fff"/></g><g transform="translate(${30+i*32.3} 15)"><circle r=11 fill="#5dd39e"/><circle r=5 fill="#fff"/></g>`).join('')}</svg>`}
+// saree borders and mosaics
+{const e=put('saree',300,600);e.innerHTML=`<svg width=300 height=600><rect width=300 height=600 fill="#fff"/>${[...Array(200)].map((_,i)=>`<circle cx=${(i*47)%300} cy=${(i*83)%600} r=7 fill="#0008"/>`).join('')}<rect width=300 height=40 fill="#0007"/><rect y=60 width=300 height=12 fill="#0007"/><rect y=540 width=300 height=60 fill="#0007"/></svg>`}
+document.title=JSON.stringify(R)</script>

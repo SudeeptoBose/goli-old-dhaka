@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goli, a walk through Old Dhaka</title>
+<meta name="claude:search" content="An interactive walk through Old Dhaka, Bangladesh, as a 3D point cloud. Scroll down Shakhari Bazar past shops, wires and rickshaws, through a power cut and a corridor house, then over the roofs to Ahsan Manzil and the Buriganga. Built from open map data. Also a WebGL street, a LiDAR style city.">
+<meta name="description" content="Walk down Shakhari Bazar, through a power cut and over the roofs to Ahsan Manzil. Four million points, built from open map data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Goli, a walk through Old Dhaka">
+<meta property="og:description" content="Walk down Shakhari Bazar, through a power cut and over the roofs to Ahsan Manzil. All of it is points.">
+<meta property="og:url" content="https://goli-old-dhaka.vercel.app/">
+<meta property="og:image" content="https://goli-old-dhaka.vercel.app/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://goli-old-dhaka.vercel.app/share.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="data/street-0.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="A street in Old Dhaka drawn as millions of points. Scroll to walk, drag to look around."></canvas>
+<canvas id="ride" aria-hidden="true"></canvas>
+<div id="pins"></div>
+<button id="back" type="button" hidden>Back to the map</button>
+<main>
+  <section class="say" data-at="-1 .55">
+    <h1 lang="bn">গলি</h1>
+    <p class="big">A walk through Old Dhaka, made of points.</p>
+    <p class="wait">Getting the lane ready, <span id="got">0%</span></p>
+    <p class="start"><button class="go" type="button">Walk for me</button> <span>or scroll. Drag to look around.</span></p>
+  </section>
+  <section class="say off" data-at="1.35 2.5">
+    <h2 lang="bn">শাঁখারী বাজার</h2>
+    <p>Shakhari Bazar, where the conch bangle makers live. The bend in the road comes from the map, and so do the houses it knows about.</p>
+  </section>
+  <section class="say off" data-at="3.05 4.2">
+    <h2 lang="bn">চা?</h2>
+    <p>There is always time for tea.</p>
+  </section>
+  <section class="say off" data-at="5.8 7.2">
+    <h2 lang="bn">কারেন্ট গেছে</h2>
+    <p>The power's gone. Someone will find a candle.</p>
+  </section>
+  <section class="say off" data-at="8.7 10.3">
+    <p>Behind the shopfronts the old houses are narrow and very deep. This one is 4 metres wide and 20 metres long.</p>
+  </section>
+  <section class="say off" data-at="11.75 13.3">
+    <h2 lang="bn">কারেন্ট আসছে!</h2>
+    <p>And the whole neighbourhood shouts at once.</p>
+  </section>
+  <section class="say off" data-at="15.3 16.7">
+    <h2 lang="bn">আহসান মঞ্জিল</h2>
+    <p>Ahsan Manzil, the pink palace on the Buriganga. The Nawabs of Dhaka lived here.</p>
+  </section>
+  <section class="say off" data-at="99 99" data-place="church">
+    <h2 lang="bn">আর্মেনীয় গির্জা</h2>
+    <p>The Armenian Church, built in 1781 by the Armenian traders who gave Armanitola its name.</p>
+  </section>
+  <section class="say off" data-at="99 99" data-place="river">
+    <h2 lang="bn">বুড়িগঙ্গা</h2>
+    <p>The Buriganga. The big launches leave from here for the south.</p>
+  </section>
+  <section class="say off" data-at="17.55 99">
+    <h2 lang="bn">পুরান ঢাকা</h2>
+    <p>Nobody scanned this. The streets, the outlines and many of the floors are from open maps, the heights from satellites. Where the map had gaps we filled them in. The shops, people and details were modelled in code, then measured with a virtual laser.</p>
+    <p class="hint">Click a place on the map to go back to it.</p>
+    <div id="places" aria-label="Go back to a place"></div>
+    <button class="go" type="button">Walk it again</button>
+    <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>. Outlines and heights from <a href="https://sites.research.google/gr/open-buildings/">Google Open Buildings</a>, CC BY 4.0, and Microsoft. Changed and added to. An experiment by <a href="https://studio.sudeeptobose.com">Really Tired Studios</a>.</p>
+  </section>
+</main>
+<p id="none" hidden>This one needs WebGL 2, and this browser has it switched off.</p>
+<script src="loader.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
