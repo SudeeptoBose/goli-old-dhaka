@@ -31,8 +31,8 @@ let W = 1, H = 1, pr = 1;
 function resize() { W = canvas.clientWidth; H = canvas.clientHeight; pr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75); cloud.size(Math.round(W * pr), Math.round(H * pr)); }
 const goal = () => clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * LAST;
 
-function camera(v, bob) {
-  const asp = W / H, ang = (asp < 1 ? mix(74, 60, clamp((asp - .45) / .55)) : 56) * Math.PI / 180, F = 1 / Math.tan(ang / 2), eye = [v[0], v[1], v[2] + bob], f = [v[3] - v[0], v[4] - v[1], v[5] - v[2]];
+function camera(v) {
+  const asp = W / H, ang = (asp < 1 ? mix(74, 60, clamp((asp - .45) / .55)) : 56) * Math.PI / 180, F = 1 / Math.tan(ang / 2), eye = [v[0], v[1], v[2]], f = [v[3] - v[0], v[4] - v[1], v[5] - v[2]];
   const yaw = Math.atan2(f[0], f[1]) + S.turn + S.peek[0], pitch = clamp(Math.atan2(f[2], Math.hypot(f[0], f[1])) + S.nod + S.peek[1], -1.2, 1.2), cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const fw = [sy * cp, cy * cp, sp], x = [cy, -sy, 0], up = [-sy * sp, -cy * sp, cp], fx = F / asp, A = (S.back + S.near) / (S.back - S.near), B = -2 * S.back * S.near / (S.back - S.near), m = S.m, d = q => q[0] * eye[0] + q[1] * eye[1] + q[2] * eye[2];
   for (let i = 0; i < 3; i++) { m[i * 4] = x[i] * fx; m[i * 4 + 1] = up[i] * F; m[i * 4 + 2] = fw[i] * A; m[i * 4 + 3] = fw[i]; }
@@ -98,7 +98,7 @@ export function step(dt) {
   S.cart = hu < 5 && cloud.sets.rick.length ? [413 + (hu - 2.25) * 15, 0, -Math.PI / 2, (hu * 15) / .35] : null;
   if (S.cart) { const x = S.cart[0], yc = x < 393 ? mix(162, 160, clamp((x - 371) / 22)) : x < 411 ? mix(160, 158, (x - 393) / 18) : mix(158, 157, clamp((x - 411) / 21)); S.cart[1] = yc + mix(.05, .72, ease(384, 404, x)); S.cart[2] = -Math.PI / 2 - .07; }
   S.ground = [.40, .34, .29].map((c, i) => mix(mix([.17, .115, .115][i], [.062, .05, .066][i], S.night), c, S.day)); // what shows between points when you look down
-  const v = way ? way.v : S.here ? LOOKS[S.here.look] : at(u), foot = !held && u < 11 ? 1 - ease(10.2, 11, u) : 0; camera(v, still ? 0 : Math.sin(u * 13 * 2.3) * .018 * foot);
+  const v = way ? way.v : S.here ? LOOKS[S.here.look] : at(u); camera(v);
   S.near = v[2] < 5 ? .12 : .6; if (S.az === undefined || S.sweep < .02) S.az = Math.atan2(S.ax[2][1], S.ax[2][0]) + 3.14159 - .9;
   if (way && S.fly.t === 1) land();
   let show = 0; for (const s of SAYS) { const on = !way && (S.here ? s.el.dataset.place === S.here.look : u >= s.a && u <= s.b); s.el.classList.toggle('off', !on); if (on) show = 1; } S.veil = mix(S.veil, show * .84, 1 - Math.exp(-dt * 5));
@@ -112,7 +112,7 @@ else {
   let then = 0, slow = 0, fast = 0;
   const frame = now => { const dt = Math.min(.05, (now - then) / 1000 || .016), real = now - then; then = now; step(dt); cloud.draw(S);
     // draw fewer points on a machine that can't keep up
-    if (ready && real < 300) { if (real > 24) { slow++; fast = 0; } else { fast++; slow = Math.max(0, slow - .5); } if (slow > 20) { S.share = Math.max(.25, S.share * .85); slow = 0; } if (fast > 600 && S.share < 1) { S.share = Math.min(1, S.share * 1.1); fast = 0; } }
+    if (ready && real < 300) { if (real > 24) { slow++; fast = 0; } else { fast++; slow = Math.max(0, slow - .5); } if (slow > 20) { S.share = Math.max(.25, S.share * .85); slow = 0; } if (fast > 240 && S.share < 1) { S.share = Math.min(1, S.share * 1.1); fast = 0; } }
     requestAnimationFrame(frame); };
   (async () => {
     const info = INFO; S.streetN = info.ns; S.cityN = info.nc;
