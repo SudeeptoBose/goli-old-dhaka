@@ -45,4 +45,7 @@ a{color:inherit;pointer-events:auto;text-underline-offset:3px}
 .pin.left span{position:absolute;right:0;bottom:0;padding:6px 10px;text-align:right;white-space:nowrap}
 #none{position:fixed;inset:0;display:grid;place-content:center;padding:24px;background:var(--bg)}
 #none[hidden]{display:none}
-@media(max-width:700px){body{font-size:17px}#pins,.hint{display:none}#places{display:flex}.credit{font-size:13px}}
+@media(max-width:700px){body{font-size:17px}.credit{font-size:13px}}
+/* no room for the names on the map: buttons under the text instead */
+@media(max-width:1000px),(max-height:620px){#pins,.hint{display:none}#places{display:flex}}
+@media(max-height:620px) and (min-width:701px){[data-at="17.55 99"]{max-width:min(46rem,90vw);gap:8px}[data-at="17.55 99"] h2{font-size:44px}[data-at="17.55 99"] p{font-size:15px}[data-at="17.55 99"] .credit{font-size:13px}}
