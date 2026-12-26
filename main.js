@@ -47,7 +47,7 @@ canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; can
 for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { drag = null; canvas.classList.remove('held'); });
 document.documentElement.addEventListener('pointerleave', () => ptr = null);
 
-// Walk for me: the page scrolls itself at a stroll. Any wheel, touch or key takes over.
+// Drift through Old Dhaka: the page scrolls itself at a stroll. Any wheel, touch or key takes over.
 let auto = false, autoY = 0; const setAuto = v => { auto = v; for (const b of document.querySelectorAll('.go')) b.textContent = v ? 'Stop here' : b.dataset.go; };
 for (const b of document.querySelectorAll('.go')) { b.dataset.go = b.textContent; b.addEventListener('click', () => { if (!auto && S.u > LAST - .3) { scrollTo({ top: 0, behavior: 'instant' }); S.u = 0; if (!still) S.sweep = 0; } autoY = scrollY; setAuto(!auto); }); }
 for (const k of ['wheel', 'touchmove']) addEventListener(k, () => auto && setAuto(false), { passive: true });
