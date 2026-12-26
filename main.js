@@ -11,7 +11,7 @@ const SAYS = [...document.querySelectorAll('[data-at]')].map(el => { const [a, b
 const END = SAYS[SAYS.length - 1].el; // a label that would land on the closing words stays hidden
 const PINS = [
   { p: [2, 6, 30], name: 'আহসান মঞ্জিল', note: 'Ahsan Manzil', u: 16 },
-  { p: [388, 161, 22], name: 'শাঁখারী বাজার', note: 'Shakhari Bazar, where you walked', u: 1.8 },
+  { p: [388, 161, 22], name: 'শাঁখারী বাজার', note: 'Shakhari Bazar, where you started', u: 1.8 },
   { p: [-399, 441, 24], name: 'আর্মেনীয় গির্জা', note: 'Armenian Church', look: 'church' },
   { p: [210, -170, 2], name: 'বুড়িগঙ্গা', note: 'the Buriganga', look: 'river' },
 ];

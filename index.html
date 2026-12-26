@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goli, a walk through Old Dhaka</title>
-<meta name="claude:search" content="An interactive walk through Old Dhaka, Bangladesh, as a 3D point cloud. Scroll down Shakhari Bazar past shops, wires and rickshaws, through a power cut and a corridor house, then over the roofs to Ahsan Manzil and the Buriganga. Built from open map data. Also a WebGL street, a LiDAR style city.">
-<meta name="description" content="Walk down Shakhari Bazar, through a power cut and over the roofs to Ahsan Manzil. Four million points, built from open map data.">
+<title>Goli, a drift through Old Dhaka</title>
+<meta name="claude:search" content="An interactive drift through Old Dhaka, Bangladesh, as a 3D point cloud. Scroll down Shakhari Bazar past shops, wires and rickshaws, through a power cut and a corridor house, then over the roofs to Ahsan Manzil and the Buriganga. Built from open map data. Also a WebGL street, a LiDAR style city.">
+<meta name="description" content="Drift down Shakhari Bazar, through a power cut and over the roofs to Ahsan Manzil. Four million points, built from open map data.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Goli, a walk through Old Dhaka">
-<meta property="og:description" content="Walk down Shakhari Bazar, through a power cut and over the roofs to Ahsan Manzil. All of it is points.">
+<meta property="og:title" content="Goli, a drift through Old Dhaka">
+<meta property="og:description" content="Drift down Shakhari Bazar, through a power cut and over the roofs to Ahsan Manzil. All of it is points.">
 <meta property="og:url" content="https://goli-old-dhaka.vercel.app/">
 <meta property="og:image" content="https://goli-old-dhaka.vercel.app/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -19,14 +19,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="view" aria-label="A street in Old Dhaka drawn as millions of points. Scroll to walk, drag to look around."></canvas>
+<canvas id="view" aria-label="A street in Old Dhaka drawn as millions of points. Scroll to drift, drag to look around."></canvas>
 <canvas id="ride" aria-hidden="true"></canvas>
 <div id="pins"></div>
 <button id="back" type="button" hidden>Back to the map</button>
 <main>
   <section class="say" data-at="-1 .55">
     <h1 lang="bn">গলি</h1>
-    <p class="big">A walk through Old Dhaka, made of points.</p>
+    <p class="big">A drift through Old Dhaka, made of points.</p>
     <p class="wait">Getting the lane ready, <span id="got">0%</span></p>
     <p class="start"><button class="go" type="button">Drift through Old Dhaka</button> <span>or scroll. Drag to look around.</span></p>
   </section>

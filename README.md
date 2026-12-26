@@ -1,4 +1,4 @@
-# Goli, a walk through Old Dhaka
+# Goli, a drift through Old Dhaka
 
 ![A lane in Old Dhaka drawn in points, with a rickshaw, shop signs and tangled cables](share.jpg)
 
