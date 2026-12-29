@@ -3,6 +3,8 @@
 @font-face{font-family:Hind;src:url(fonts/bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--ink:#fff3dc;--bg:#140e12;--pink:#ff5c8a;--yellow:#ffd23f}
 *{box-sizing:border-box;margin:0}
+/* iPhones: pulling down at the top must not reload the page (Safari and Chrome) */
+html{overscroll-behavior-y:none}
 html{background:var(--bg);scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
 body{color:var(--ink);font:400 18px/1.5 Hind,system-ui,sans-serif;height:1750vh;overflow-x:clip}
